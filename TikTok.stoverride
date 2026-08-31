@@ -1,6 +1,6 @@
 name: TikTok 地区切换
 desc: TikTok 专用分流，支持美国、日本、韩国、新加坡、台湾、越南、菲律宾、印尼、澳大利亚
-
+# https://raw.githubusercontent.com/fengyu0114/stash-overrides/main/TikTok.stoverride
 proxy-groups:
   - name: TikTok
     type: select

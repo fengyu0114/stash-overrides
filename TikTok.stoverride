@@ -1,0 +1,71 @@
+name: TikTok 地区切换
+desc: TikTok 专用分流，支持美国、日本、韩国、新加坡、台湾、越南、菲律宾、印尼、澳大利亚
+
+proxy-groups:
+  - name: TikTok
+    type: select
+    proxies:
+      - TikTok-美国
+      - TikTok-日本
+      - TikTok-韩国
+      - TikTok-新加坡
+      - TikTok-台湾
+      - TikTok-越南
+      - TikTok-菲律宾
+      - TikTok-印尼
+      - TikTok-澳大利亚
+
+  - name: TikTok-美国
+    type: select
+    include-all: true
+    filter: '美国'
+
+  - name: TikTok-日本
+    type: select
+    include-all: true
+    filter: '日本'
+
+  - name: TikTok-韩国
+    type: select
+    include-all: true
+    filter: '韩国'
+
+  - name: TikTok-新加坡
+    type: select
+    include-all: true
+    filter: '新加坡'
+
+  - name: TikTok-台湾
+    type: select
+    include-all: true
+    filter: '台湾'
+
+  - name: TikTok-越南
+    type: select
+    include-all: true
+    filter: '越南'
+
+  - name: TikTok-菲律宾
+    type: select
+    include-all: true
+    filter: '菲律宾'
+
+  - name: TikTok-印尼
+    type: select
+    include-all: true
+    filter: '印度尼西亚'
+
+  - name: TikTok-澳大利亚
+    type: select
+    include-all: true
+    filter: '澳大利亚'
+
+rule-providers:
+  TikTok-Rules:
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/Semporia/TikTok-Unlock/master/Surge/TikTok.list
+    interval: 86400
+
+rules:
+  - RULE-SET,TikTok-Rules,TikTok

@@ -1,5 +1,5 @@
 name: Local Apps Direct
-desc: UGREEN NAS 和 TeamViewer 直连
+desc: UGREEN NAS 和 TeamViewer 和贝锐向日葵直连
 # https://raw.githubusercontent.com/fengyu0114/stash-overrides/main/Local-Direct.stoverride
 mode: rule
 
@@ -24,4 +24,8 @@ rules:
   - PROCESS-PATH,/Applications/TeamViewer.app/Contents/Helpers/TeamViewer_Service,DIRECT
   - PROCESS-PATH,/Applications/TeamViewer.app/Contents/Helpers/TeamViewer_Desktop,DIRECT
 
+  # 贝锐向日葵直连：覆盖应用包内主程序和辅助进程
+  - PROCESS-NAME,/Applications/贝锐向日葵.app/,DIRECT
+  - PROCESS-NAME,/Applications/SunloginClient.app/,DIRECT
+  - PROCESS-NAME,/Applications/AweSun.app/,DIRECT
 

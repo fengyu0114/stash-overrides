@@ -1,5 +1,5 @@
-name: Codex ChatGPT Auto
-desc: Codex/ChatGPT 使用美国或日本节点自动测速
+name: Codex ChatGPT Claude Auto
+desc: Codex、ChatGPT 和 Claude 使用美国或日本节点自动测速
 # https://raw.githubusercontent.com/fengyu0114/stash-overrides/main/Codex-US-Auto.stoverride
 mode: rule
 
@@ -7,14 +7,27 @@ proxy-groups:
   - name: Codex-AI
     type: url-test
     include-all: true
-    filter: "(?i)(美国|日本|Relay-US|Relay-JP|\\bUS\\b|\\bJP\\b|USA|United States|Japan|🇺🇸|🇺🇲|🇯🇵)"
+    filter: '(?i)(美国|日本|Relay-US|Relay-JP|\bUS\b|\bJP\b|USA|United States|Japan|🇺🇸|🇺🇲|🇯🇵)'
     url: http://www.gstatic.com/generate_204
     interval: 60
     tolerance: 0
     lazy: false
 
 rules:
-  # Codex CLI / 旧 Codex Desktop / 新 ChatGPT Desktop
+  # Claude Desktop（含 Code 标签页）和 Claude Code CLI
+  - PROCESS-NAME,/Applications/Claude.app/,Codex-AI
+  - PROCESS-NAME,claude,Codex-AI
+  - PROCESS-NAME,/Users/jincan/.local/share/claude/versions/,Codex-AI
+
+  # Anthropic / Claude
+  - DOMAIN-SUFFIX,anthropic.com,Codex-AI
+  - DOMAIN-SUFFIX,claude.ai,Codex-AI
+  - DOMAIN-SUFFIX,claude.com,Codex-AI
+  - DOMAIN-SUFFIX,claude.app,Codex-AI
+  - DOMAIN-SUFFIX,claudeusercontent.com,Codex-AI
+  - DOMAIN-SUFFIX,claudemcpcontent.com,Codex-AI
+
+  # Codex / ChatGPT
   - PROCESS-NAME,codex,Codex-AI
   - PROCESS-NAME,Codex,Codex-AI
   - PROCESS-NAME,Codex (Service),Codex-AI
@@ -22,8 +35,6 @@ rules:
   - PROCESS-NAME,ChatGPT (Service),Codex-AI
   - PROCESS-PATH,/Applications/Codex.app/Contents/MacOS/Codex,Codex-AI
   - PROCESS-PATH,/Applications/ChatGPT.app/Contents/MacOS/ChatGPT,Codex-AI
-
-  # OpenAI / ChatGPT 域名兜底
   - DOMAIN-SUFFIX,chatgpt.com,Codex-AI
   - DOMAIN-SUFFIX,openai.com,Codex-AI
   - DOMAIN-SUFFIX,oaistatic.com,Codex-AI

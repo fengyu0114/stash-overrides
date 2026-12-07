@@ -1,19 +1,24 @@
 name: Codex ChatGPT Claude Auto
-desc: Codex、ChatGPT 和 Claude 使用美国或日本节点自动测速
-# https://raw.githubusercontent.com/fengyu0114/stash-overrides/main/Codex-US-Auto.stoverride
+desc: Codex、ChatGPT 和 Claude 使用美国或日本节点自动测速，本机回环地址直连
+
 mode: rule
 
 proxy-groups:
   - name: Codex-AI
     type: url-test
     include-all: true
-    filter: '(?i)(美国|日本|Relay-US|Relay-JP|\bUS\b|\bJP\b|USA|United States|Japan|🇺🇸|🇺🇲|🇯🇵)'
+    filter: '(?i)(美国|日本|Relay-US|Relay-JP|\bUS\b|\bJP\b|USA|United States|Japan|🇺🇸|🇯🇵)'
     url: http://www.gstatic.com/generate_204
     interval: 60
     tolerance: 0
     lazy: false
 
 rules:
+  # 本机回环地址直连，优先于所有进程规则
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - DOMAIN,localhost,DIRECT
+
   # Claude Desktop（含 Code 标签页）和 Claude Code CLI
   - PROCESS-NAME,/Applications/Claude.app/,Codex-AI
   - PROCESS-NAME,claude,Codex-AI

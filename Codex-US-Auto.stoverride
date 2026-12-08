@@ -1,5 +1,5 @@
 name: Codex ChatGPT Claude Auto
-desc: Codex、ChatGPT 和 Claude 使用美国或日本节点自动测速，本机回环地址直连
+desc: Codex、ChatGPT、Claude、Antigravity 和 Gemini 使用美国或日本节点自动测速
 
 mode: rule
 
@@ -7,18 +7,13 @@ proxy-groups:
   - name: Codex-AI
     type: url-test
     include-all: true
-    filter: '(?i)(美国|日本|Relay-US|Relay-JP|\bUS\b|\bJP\b|USA|United States|Japan|🇺🇸|🇯🇵)'
+    filter: '(?i)(美国|日本|Relay-US|Relay-JP|\bUS\b|\bJP\b|USA|United States|Japan|🇺🇸|🇺🇲|🇯🇵)'
     url: http://www.gstatic.com/generate_204
     interval: 60
     tolerance: 0
     lazy: false
 
 rules:
-  # 本机回环地址直连，优先于所有进程规则
-  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
-  - IP-CIDR6,::1/128,DIRECT,no-resolve
-  - DOMAIN,localhost,DIRECT
-
   # Claude Desktop（含 Code 标签页）和 Claude Code CLI
   - PROCESS-NAME,/Applications/Claude.app/,Codex-AI
   - PROCESS-NAME,claude,Codex-AI
@@ -44,3 +39,32 @@ rules:
   - DOMAIN-SUFFIX,openai.com,Codex-AI
   - DOMAIN-SUFFIX,oaistatic.com,Codex-AI
   - DOMAIN-SUFFIX,oaiusercontent.com,Codex-AI
+
+  # Antigravity App、独立 IDE 和 CLI
+  - PROCESS-NAME,/Applications/Antigravity.app/,Codex-AI
+  - PROCESS-NAME,/Applications/Antigravity IDE.app/,Codex-AI
+  - PROCESS-NAME,agy,Codex-AI
+  - DOMAIN-SUFFIX,antigravity.google,Codex-AI
+  - DOMAIN-SUFFIX,antigravity.google.com,Codex-AI
+  - DOMAIN,antigravity-unleash.goog,Codex-AI
+  - DOMAIN,aicode.googleapis.com,Codex-AI
+  - DOMAIN,businessaicode.googleapis.com,Codex-AI
+  - DOMAIN,cloudcode-pa.googleapis.com,Codex-AI
+  - DOMAIN,daily-cloudcode-pa.googleapis.com,Codex-AI
+  - DOMAIN,antigravity-hub-auto-updater-974169037036.us-central1.run.app,Codex-AI
+  - DOMAIN,antigravity-cli-auto-updater-974169037036.us-central1.run.app,Codex-AI
+
+  # Gemini 网页、Google AI Studio、Gemini API 和 Gemini for Google Cloud
+  - DOMAIN,gemini.google.com,Codex-AI
+  - DOMAIN,gemini.google,Codex-AI
+  - DOMAIN,jnn-pa.googleapis.com,Codex-AI
+  - DOMAIN,aistudio.google.com,Codex-AI
+  - DOMAIN,ai.google.dev,Codex-AI
+  - DOMAIN,alkalimakersuite-pa.clients6.google.com,Codex-AI
+  - DOMAIN,generativelanguage.googleapis.com,Codex-AI
+  - DOMAIN,cloudaicompanion.googleapis.com,Codex-AI
+  - DOMAIN,geminicloudassist.googleapis.com,Codex-AI
+
+  # Google 账号登录（Google 产品共享）
+  - DOMAIN,accounts.google.com,Codex-AI
+  - DOMAIN,oauth2.googleapis.com,Codex-AI
